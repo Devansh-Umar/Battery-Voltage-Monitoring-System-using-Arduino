@@ -1,0 +1,128 @@
+#include <LiquidCrystal.h>
+
+LiquidCrystal lcd(12, 11, 10, 9, 8, 7);
+
+const float vcc = 5.0;
+const float ratio9V = 2.0;
+const float ratio12V = 3.0;
+
+const float noBatt = 0.8;
+
+// Stable reading
+float readVoltage(int pin) {
+  analogRead(pin);
+
+  long sum = 0;
+  for(int i=0; i<15; i++){
+    sum += analogRead(pin);
+    delay(2);
+  }
+
+  float voltage = (sum / 15.0 * vcc) / 1023.0;
+
+  if (voltage < noBatt) voltage = 0;
+
+  return voltage;
+}
+
+// Percentage Functions 
+int percent(float v, float maxV) {
+  if(v == 0) return 0;
+  int p = (v / maxV) * 100;
+  if(p > 100) p = 100;
+  return p;
+}
+
+void setup() {
+  lcd.begin(16,2);
+
+  lcd.setCursor(0,0);
+  lcd.print("Battery Tester");
+  lcd.setCursor(0,1);
+  lcd.print("Initializing...");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+
+  float v1  = readVoltage(A0);
+  delay(10);
+  float v9  = readVoltage(A1) * ratio9V;
+  delay(10);
+  float v12 = readVoltage(A2) * ratio12V;
+  delay(10);
+
+  int p1  = percent(v1, 1.5);
+  int p9  = percent(v9, 9.0);
+  int p12 = percent(v12, 12.0);
+
+  // Screen 1
+  lcd.clear();
+
+  // 1.5V
+  lcd.setCursor(0,0);
+  lcd.print("1.5:");
+  lcd.print(v1,1);
+  lcd.print(" ");
+
+  if(v1 == 0) {
+    lcd.print("NO BAT ");
+  } 
+  else if(v1 > 1.2) {
+    lcd.print("GOOD ");
+  } 
+  else {
+    lcd.print("WEAK ");
+  }
+
+  lcd.print(p1);
+  lcd.print("%");
+
+  // 9V
+  lcd.setCursor(0,1);
+  lcd.print("9V:");
+  lcd.print(v9,1);
+  lcd.print(" ");
+
+  if(v9 == 0) {
+    lcd.print("NO BAT ");
+  } 
+  else if(v9 > 7.5) {
+    lcd.print("GOOD ");
+  } 
+  else {
+    lcd.print("WEAK ");
+  }
+
+  lcd.print(p9);
+  lcd.print("%");
+
+  delay(4000);
+
+  // Screen 2
+  lcd.clear();
+
+  lcd.setCursor(0,0);
+  lcd.print("12V:");
+  lcd.print(v12,1);
+  lcd.print(" ");
+
+  if(v12 == 0) {
+    lcd.print("NO BAT ");
+  } 
+  else if(v12 > 11.0) {
+    lcd.print("GOOD ");
+  } 
+  else {
+    lcd.print("WEAK ");
+  }
+
+  lcd.print(p12);
+  lcd.print("%");
+
+  lcd.setCursor(0,1);
+  lcd.print("Checking...   ");
+
+  delay(4000);
+}
