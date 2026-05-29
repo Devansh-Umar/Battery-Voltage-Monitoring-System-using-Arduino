@@ -1,6 +1,7 @@
 # Battery Voltage Monitoring System using Arduino
 
 An Arduino-based system that measures the voltage of 1.5V, 9V, and 12V batteries and displays their health status on a 16×2 LCD.
+My teacher suggested me to make a project that can help us to reduce E-Waste and its impacts on environment, so I tried this.
 
 ## Features
 - Real-time voltage monitoring
