@@ -27,4 +27,7 @@ My teacher suggested me to make a project that can help us to reduce E-Waste and
 
 
 ## Documentation
-See the Project Report.pdf for complete theory, calculations, flowchart, and implementation details.
+Explore the full report from here -
+
+[Project Report](Project%20Report.pdf)
+
